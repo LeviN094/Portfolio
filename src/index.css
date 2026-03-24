@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto; /* GSAP handles scrolling */
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e8e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  @media (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button,
+    body.has-custom-cursor [data-cursor],
+    body.has-custom-cursor [data-magnetic],
+    body.has-custom-cursor [data-tilt] {
+      cursor: none !important;
+    }
+
+    body.has-custom-cursor input,
+    body.has-custom-cursor textarea,
+    body.has-custom-cursor [contenteditable='true'] {
+      cursor: text !important;
+    }
+  }
+
+  ::selection {
+    background-color: rgba(0, 255, 136, 0.2);
+    color: #e8e8f0;
+  }
+}
+
+@layer components {
+  /* Panel = each full-screen section */
+  .panel {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    will-change: transform;
+  }
+
+  /* Terminal text style */
+  .terminal-text {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Subtle animated grid background */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Section layer shadow — creates depth when stacking */
+  .layer-shadow {
+    box-shadow: 0 -6px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Glowing accent line at top of each stacked layer */
+  .layer-top-accent {
+    position: relative;
+  }
+  .layer-top-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 255, 136, 0.4),
+      transparent
+    );
+    z-index: 1;
+  }
+
+  .spotlight-surface {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+    --spotlight-opacity: 0;
+  }
+
+  .spotlight-surface::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--spotlight-opacity);
+    transition: opacity 180ms ease;
+    background:
+      radial-gradient(
+        220px circle at var(--pointer-x) var(--pointer-y),
+        rgba(255, 255, 255, 0.09),
+        rgba(0, 255, 136, 0.08) 24%,
+        rgba(0, 212, 255, 0.05) 42%,
+        transparent 68%
+      );
+  }
+
+  .spotlight-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .terminal-caret {
+    width: 10px;
+    height: 1.1em;
+    display: inline-block;
+    background: rgba(0, 255, 136, 0.9);
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
+    animation: terminal-blink 1s steps(1) infinite;
+  }
+}
+
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    background: linear-gradient(135deg, #00ff88, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #7c3aed, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-subtle {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .gpu {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+}
+
+/* ─── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 136, 0.6);
+}

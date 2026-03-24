@@ -1,0 +1,90 @@
+/**
+ * About — Layer 2: Mindset
+ *
+ * Not a bio. Shows how I think:
+ *   - Performance thinking
+ *   - System design approach
+ *   - Trade-off awareness
+ */
+import { useTextReveal } from '../hooks/useTextReveal'
+import { cn } from '../lib/cn'
+
+const MINDSET_ITEMS = [
+    {
+        icon: '⚡',
+        label: 'Performance First',
+        body: 'I measure before I optimize. 60FPS isn\'t a goal — it\'s the baseline. GPU compositing, layout thrashing avoidance, and bundle analysis are part of my daily workflow.',
+    },
+    {
+        icon: '🧩',
+        label: 'System Thinking',
+        body: 'I don\'t build features. I build systems where features are byproducts. Every component I write is designed to be composable, replaceable, and easy to delete.',
+    },
+    {
+        icon: '⚖️',
+        label: 'Trade-off Aware',
+        body: 'Third-party library vs. hand-rolled solution? Client state vs. server state? I\'m comfortable reasoning about these trade-offs explicitly — and explaining them to stakeholders.',
+    },
+    {
+        icon: '🐧',
+        label: 'Environment Obsessed',
+        body: "Running Fedora / Pop!_OS because I care about the tools I use. A fast, reproducible dev environment reduces context-switching and increases flow.",
+    },
+]
+
+export default function About() {
+    const scopeRef = useTextReveal('.reveal-text', {
+        trigger: true,
+        stagger: 0.1,
+        y: 25,
+    })
+
+    return (
+        <section
+            id="about"
+            ref={scopeRef}
+            className="panel layer-shadow layer-top-accent bg-bg-secondary flex flex-col items-center justify-center"
+        >
+            <div className="relative z-10 max-w-3xl w-full px-6 md:px-0">
+                {/* Layer label */}
+                <p className="reveal-text terminal-text text-xs text-accent-cyan/60 tracking-[0.3em] uppercase mb-6 magnify-text origin-left">
+                    Layer 02 · Mindset
+                </p>
+
+                <h2 className="reveal-text text-3xl md:text-5xl font-bold text-text-primary mb-4">
+                    How I{' '}
+                    <span className="text-gradient-purple">think</span>
+                </h2>
+
+                <p className="reveal-text text-text-secondary text-base md:text-lg mb-12 max-w-xl leading-relaxed">
+                    I optimize for understanding over speed. The best code I've written
+                    was the code I didn't write.
+                </p>
+
+                {/* Mindset grid */}
+                <div className="reveal-text grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {MINDSET_ITEMS.map((item) => (
+                        <div
+                            key={item.label}
+                            className={cn(
+                                'p-5 rounded-sm bg-bg-card border-subtle spotlight-surface',
+                                'hover:border-accent-green/20 transition-colors group'
+                            )}
+                            data-spotlight
+                        >
+                            <div className="flex items-center gap-3 mb-3">
+                                <span className="text-xl">{item.icon}</span>
+                                <span className="terminal-text text-sm font-medium text-accent-green/80 group-hover:text-accent-green transition-colors magnify-text origin-left">
+                                    {item.label}
+                                </span>
+                            </div>
+                            <p className="text-text-secondary text-sm leading-relaxed">
+                                {item.body}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    )
+}
